@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5ee">
+  <meta name="description" content="一张纸，一支笔，一点慢下来的时间。直接打字，看思绪化成墨迹。">
+  <title>Penna · 纸间</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f3f1e7'/%3E%3Ctext x='19' y='47' font-family='Georgia' font-style='italic' font-size='48' fill='%23aa5c27'%3Ep%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="./assets/paper.webp" as="image">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="paper" aria-label="实时手写纸面，点击后直接输入文字">
+    <div class="paper-wash" aria-hidden="true"></div>
+    <canvas id="ruling" aria-hidden="true"></canvas>
+    <canvas id="ink" aria-hidden="true"></canvas>
+    <canvas id="live-ink" aria-hidden="true"></canvas>
+    <canvas id="ghost" aria-hidden="true"></canvas>
+    <div class="paper-fibres" aria-hidden="true"></div>
+    <canvas id="pen" aria-hidden="true"></canvas>
+    <textarea id="writing-input" aria-label="在纸上书写" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" enterkeyhint="enter" maxlength="3000"></textarea>
+    <p id="accessible-text" class="sr-only" aria-live="off"></p>
+  </main>
+
+  <header class="masthead">
+    <div class="wordmark" aria-label="Penna 纸间">penna<span class="wordmark-dot">.</span><span class="brand-note">纸间</span></div>
+    <p class="top-note">给思绪，一点落笔的时间。</p>
+  </header>
+
+  <footer class="toolbar">
+    <div class="writing-hint"><span class="hint-mark" aria-hidden="true"></span><span id="hint-text">直接打字，让笔追上你的思绪。</span><span class="key-hint"><kbd>Enter</kbd> 换行</span></div>
+    <nav class="tools" aria-label="纸面工具">
+      <button id="demo-button" class="quiet-button" type="button" aria-label="重新播放自动演示"><span id="demo-state" class="demo-dot" aria-hidden="true"></span><span id="demo-label">演示中</span></button>
+      <span class="tool-divider" aria-hidden="true"></span>
+      <button id="settings-button" class="settings-button" type="button" aria-expanded="false" aria-controls="settings-panel"><span class="settings-label">纸笔设置</span><span class="settings-glyph" aria-hidden="true">＋</span></button>
+    </nav>
+  </footer>
+
+  <section id="settings-panel" class="settings-panel" aria-labelledby="settings-title" hidden>
+    <div class="panel-heading"><div><p class="panel-overline">MAKE IT YOURS</p><h1 id="settings-title">你的纸，你的笔。</h1></div><button id="close-settings" class="close-button" aria-label="关闭设置" type="button">×</button></div>
+    <fieldset class="ink-picker"><legend>墨水颜色 <span id="color-name">靛蓝</span></legend><div class="swatches">
+      <button type="button" class="swatch" style="--swatch:#30383b" data-color="#30383b" data-name="炭黑" aria-label="炭黑" aria-pressed="false"></button>
+      <button type="button" class="swatch selected" style="--swatch:#253d87" data-color="#253d87" data-name="靛蓝" aria-label="靛蓝" aria-pressed="true"></button>
+      <button type="button" class="swatch" style="--swatch:#9a3843" data-color="#9a3843" data-name="酒红" aria-label="酒红" aria-pressed="false"></button>
+      <button type="button" class="swatch" style="--swatch:#3d6553" data-color="#3d6553" data-name="松绿" aria-label="松绿" aria-pressed="false"></button>
+    </div></fieldset>
+    <div class="range-setting"><label for="speed">书写节奏 <output id="speed-value" for="speed">从容</output></label><input id="speed" type="range" min="0.55" max="1.85" step="0.05" value="1"><div class="range-ends"><span>慢慢写</span><span>轻快些</span></div></div>
+    <div class="range-setting"><label for="wetness">墨水浓度 <output id="wetness-value" for="wetness">65%</output></label><input id="wetness" type="range" min="0.2" max="1" step="0.05" value="0.65"></div>
+    <div class="range-setting"><label for="lift">抬笔高度 <output id="lift-value" for="lift">自然</output></label><input id="lift" type="range" min="0.35" max="1.4" step="0.05" value="0.85"></div>
+    <div class="sound-setting"><div><label for="sound-button">纸笔的声音</label><p>一点轻轻的沙沙声</p></div><button id="sound-button" class="switch" type="button" role="switch" aria-checked="false" aria-label="纸笔音效"><span></span></button></div>
+    <div class="panel-actions"><button id="clear-button" type="button">换张白纸</button><button id="fullscreen-button" type="button">全屏书写</button></div>
+    <p class="panel-footnote">点击纸面即可继续书写<span>Esc 收起</span></p>
+  </section>
+
+  <div id="toast" class="toast" role="status" hidden><span id="toast-text"></span><button id="undo-button" type="button" hidden>撤销</button></div>
+  <noscript><div class="no-script">请开启 JavaScript，让这支笔动起来。</div></noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
